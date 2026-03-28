@@ -11,14 +11,14 @@ fn main() {
 
     let indexing = &bad_guy[0..1];
 
-    let mut full_name  = String::from("Slyvester");
+    let mut full_name = String::from("Slyvester");
     let last_name = "Stallone";
     full_name.push(' ');
     full_name.push_str(last_name);
-    
+
     let first_name = String::from("Slyvester");
     let last_name = String::from("Stallone");
-    
+
     //let full_name = first_name + &last_name;
 
     //println!("full name : {}", full_name);
@@ -39,5 +39,11 @@ fn main() {
     let genres: Vec<&str> = music_genres.split(",").collect();
     println!("{:?}", genres);
 
-  io::stdin().read_line(buf)
+    let mut name = String::new();
+    println!("name is your name");
+    match io::stdin().read_line(&mut name) {
+        Ok(_) => println!("hello {}", name.trim()),
+        Err(message) => println!("there wan an error: {message}"),
+    }
+    println!("Hello, {}", name.trim());
 }
